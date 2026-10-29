@@ -52,7 +52,7 @@ const projects = [
     theme: "mint",
     kind: "pharmacy",
     label: "CAREPLUS / YOUR HEALTH, OUR PRIORITY",
-    video: "https://drive.google.com/file/d/1FbAaNkx19NHmUuTueO5qjsNQkI9mxWwz/view?usp=sharing",
+    video: "/videos/pharmacy-walkthrough.mp4",
   },
   {
     number: "03",
