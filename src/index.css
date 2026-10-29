@@ -1,6 +1,5 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+@config "../tailwind.config.js";
 
 :root{font-family:"DM Sans",sans-serif;color:#191b2b;background:#f7f8fc;font-synthesis:none;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;--ink:#191b2b;--muted:#74778a;--accent:#6558f5;--paper:#f7f8fc;--line:#e6e7ef}
 *{box-sizing:border-box}

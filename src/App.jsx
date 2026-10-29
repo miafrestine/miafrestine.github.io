@@ -47,11 +47,12 @@ const projects = [
     number: "02",
     title: "Pharmacy Website",
     category: "Website design",
-    description: "A pharmacy website concept designed to make information and product categories easier to explore.",
-    tags: ["Web design", "Responsive layout"],
+    description: "A WordPress website built for a local pharmacy as an individual project. I gathered the owner's information, then designed and built the site with Elementor so the owner can manage the content later. It is a local build for now, shown through a walkthrough video.",
+    tags: ["WordPress", "Elementor", "Responsive layout"],
     theme: "mint",
     kind: "pharmacy",
     label: "CAREPLUS / YOUR HEALTH, OUR PRIORITY",
+    video: "https://drive.google.com/file/d/1FbAaNkx19NHmUuTueO5qjsNQkI9mxWwz/view?usp=sharing",
   },
   {
     number: "03",
@@ -335,9 +336,9 @@ function App() {
       <main>
         <section className="hero section-wrap" id="home">
           <div className="hero-copy">
-            <div className="eyebrow reveal"><span className="eyebrow-line"/> HELLO, I'M MIA — A DESIGN-MINDED IT STUDENT</div>
+            <div className="eyebrow reveal"><span className="eyebrow-line"/> HELLO, I'M MIA — AN IT STUDENT WHO LOVES TO BUILD</div>
             <h1 className="hero-title reveal">I turn ideas<br/>into <span className="serif-word">digital</span><br/><span className="title-last">experiences<span className="title-period">.</span></span></h1>
-            <p className="hero-description reveal">I'm Mia Patiluna, a fourth-year BSIT student passionate about UI/UX and web design. I love creating digital experiences that feel thoughtful, look beautiful, and work for real people.</p>
+            <p className="hero-description reveal">I'm Mia Patiluna, a fourth-year BSIT student who enjoys building websites and applications that people can actually use. I love creating digital experiences that feel thoughtful, look good, and work for real people.</p>
             <div className="hero-actions reveal"><a className="button-primary" href="#work">Explore my work <ArrowDownRight size={17}/></a><button type="button" className="button-secondary" onClick={() => setPdfToView({ title: "Mia Patiluna — CV", pdf: "/resume.pdf", downloadName: "Mia-Patiluna-CV.pdf" })}><Eye size={15}/> View CV</button></div>
             <div className="hero-meta reveal"><span className="meta-icon" aria-hidden="true"><span className="meta-dot"/></span><div><b>Currently looking for OJT</b><span>Ready to learn, collaborate, and grow.</span></div></div>
           </div>
@@ -347,7 +348,7 @@ function App() {
             <div className="portrait-card">
               <div className="portrait-top"><span>CREATIVE MINDSET</span><span>01 — 04</span></div>
               <div className="portrait-abstract"><div className="abstract-ring ring-one"/><div className="abstract-ring ring-two"/><img className="profile-image" src="/profile.png" alt="Mia Patiluna"/><div className="abstract-badge" aria-hidden="true"><MousePointer2 size={20}/></div><div className="abstract-spark">✦</div></div>
-              <div className="portrait-bottom"><span>UI / UX DESIGN</span><span>WEB DEVELOPMENT</span></div>
+              <div className="portrait-bottom"><span>WEB DESIGN</span><span>WEB DEVELOPMENT</span></div>
             </div>
             <div className="floating-note"><span className="note-icon"><Palette size={16}/></span><span><b>Design + technology</b><small>Where my interests meet</small></span></div>
           </div>
@@ -362,8 +363,8 @@ function App() {
           <div className="filter-row reveal">{filters.map((filter) => <button key={filter} onClick={() => setActiveFilter(filter)} className={activeFilter === filter ? "filter-chip active" : "filter-chip"}>{filter}{activeFilter === filter && <span>↗</span>}</button>)}</div>
           <div className="project-grid">
             {filteredProjects.map((project, index) => <article className={`project-card reveal ${project.theme}`} key={project.number} style={{transitionDelay:`${index * 90}ms`}}>
-              <a href={project.url ?? "#contact"} {...(project.url ? { target: "_blank", rel: "noreferrer" } : {})} className="project-art" onClick={project.shots ? (e) => { e.preventDefault(); setViewer(project); } : undefined} aria-label={project.shots ? `View ${project.title} landing page` : project.url ? `Open ${project.title}` : `Ask about ${project.title}`}><ProjectArtwork kind={project.kind}/><span className="project-open"><ArrowUpRight size={18}/></span></a>
-              <div className="project-details"><div className="project-topline"><span>{project.category}</span><span>{project.number}</span></div><h3>{project.title}</h3><p>{project.description}</p><div className="tag-row">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div>{project.shots && <div className="project-links"><button type="button" className="inline-link view-link" onClick={() => setViewer(project)}>View landing page <ArrowUpRight size={14}/></button></div>}{project.url && <div className="project-links"><a className="inline-link" href={project.url} target="_blank" rel="noreferrer">Live demo <ArrowUpRight size={14}/></a>{project.repo && <a className="inline-link" href={project.repo} target="_blank" rel="noreferrer"><Github size={14}/> Source code</a>}</div>}</div>
+              <a href={project.url ?? project.video ?? "#contact"} {...((project.url || project.video) ? { target: "_blank", rel: "noreferrer" } : {})} className="project-art" onClick={project.shots ? (e) => { e.preventDefault(); setViewer(project); } : undefined} aria-label={project.shots ? `View ${project.title} landing page` : project.url ? `Open ${project.title}` : project.video ? `Watch ${project.title} walkthrough` : `Ask about ${project.title}`}><ProjectArtwork kind={project.kind}/><span className="project-open"><ArrowUpRight size={18}/></span></a>
+              <div className="project-details"><div className="project-topline"><span>{project.category}</span><span>{project.number}</span></div><h3>{project.title}</h3><p>{project.description}</p><div className="tag-row">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div>{project.shots && <div className="project-links"><button type="button" className="inline-link view-link" onClick={() => setViewer(project)}>View landing page <ArrowUpRight size={14}/></button></div>}{project.video && <div className="project-links"><a className="inline-link" href={project.video} target="_blank" rel="noreferrer">Watch walkthrough <ArrowUpRight size={14}/></a></div>}{project.url && <div className="project-links"><a className="inline-link" href={project.url} target="_blank" rel="noreferrer">Live demo <ArrowUpRight size={14}/></a>{project.repo && <a className="inline-link" href={project.repo} target="_blank" rel="noreferrer"><Github size={14}/> Source code</a>}</div>}</div>
             </article>)}
           </div>
           <div className="work-footnote reveal"><span className="footnote-icon"><Layers3 size={16}/></span> These projects were created as academic and group requirements. More case studies coming soon. <span className="footnote-star"><Rocket size={18}/></span></div>
@@ -379,7 +380,7 @@ function App() {
         <section className="skills-section section-wrap section-pad" id="skills">
           <div className="section-heading reveal"><div><div className="eyebrow"><span className="eyebrow-line"/> MY TOOLKIT</div><h2>Skills in <span className="serif-word">progress.</span></h2></div><p>I'm always learning and refining my process. Here's where I'm focusing my energy.</p></div>
           <div className="skills-grid">
-            <div className="skill-card reveal"><div className="skill-icon purple"><Figma size={21}/></div><span className="skill-number">01</span><h3>UI/UX & visual design</h3><p>Designing clear interfaces, organizing content, and thinking through the user journey.</p><div className="skill-tags"><span>Wireframing</span><span>Layout</span><span>Typography</span></div></div>
+            <div className="skill-card reveal"><div className="skill-icon purple"><Figma size={21}/></div><span className="skill-number">01</span><h3>Visual design</h3><p>Planning clear layouts, organizing content, and thinking through how people will use a page.</p><div className="skill-tags"><span>Wireframing</span><span>Layout</span><span>Typography</span></div></div>
             <div className="skill-card reveal"><div className="skill-icon peach"><Globe2 size={21}/></div><span className="skill-number">02</span><h3>Web design</h3><p>Building responsive page layouts with attention to hierarchy, consistency, and detail.</p><div className="skill-tags"><span>Responsive UI</span><span>Landing pages</span></div></div>
             <div className="skill-card reveal"><div className="skill-icon mint"><Code2 size={21}/></div><span className="skill-number">03</span><h3>Front-end development</h3><p>Bringing designs to life and learning through hands-on academic projects.</p><div className="skill-tags"><span>HTML / CSS</span><span>JavaScript</span><span>React</span></div></div>
             <div className="skill-card reveal"><div className="skill-icon peach"><Globe2 size={21}/></div><span className="skill-number">04</span><h3>Networking fundamentals</h3><p>I have basic knowledge of computer networking concepts.</p><div className="skill-tags"><span>Basic knowledge</span></div></div>
