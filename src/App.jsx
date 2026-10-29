@@ -127,12 +127,7 @@ function ProjectArtwork({ kind }) {
       </div>
     </div>
   );
-  if (kind === "pharmacy") return (
-    <div className="pharmacy-window">
-      <div className="pharm-nav"><span className="pharm-logo">✳ careplus</span><span>Shop　 About　 Contact</span><button>Explore products ↗</button></div>
-      <div className="pharm-hero"><div><span className="mock-eyebrow">WELLNESS STARTS HERE</span><h3>Your health,<br/><em>our priority.</em></h3><p>Everyday essentials for a healthier you.</p><span className="pharm-cta">Discover more <ArrowRight size={13}/></span></div><div className="pharm-bottle"><div className="bottle-cap"/><div className="bottle-label">care<span>+</span><small>DAILY CARE</small></div></div><div className="pharm-orbit"/></div>
-    </div>
-  );
+  if (kind === "pharmacy") return <img className="pharmacy-preview" src="/avery.png" alt="Avery's Drugmart pharmacy website homepage" />;
   if (kind === "cafe") return (
     <div className="cafe-window">
       <div className="cafe-side"><i/><i/><i/><i/></div>
