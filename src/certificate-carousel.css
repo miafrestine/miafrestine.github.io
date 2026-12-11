@@ -1,0 +1,23 @@
+/* Certificates carousel: turns the certificate grid into a scroll-snap carousel */
+.certificate-grid.certificate-track{display:flex;gap:24px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-inline:4px;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:10px 4px 18px;margin:-10px -4px -18px}
+.certificate-track::-webkit-scrollbar{display:none}
+.certificate-track .certificate-card{flex:0 0 calc((100% - 24px) / 2);scroll-snap-align:start}
+@media(max-width:680px){.certificate-grid.certificate-track{gap:18px}.certificate-track .certificate-card{flex-basis:100%}}
+
+.carousel-controls{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}
+.carousel-dots{display:flex;align-items:center;gap:8px}
+.carousel-dot{position:relative;width:9px;height:9px;padding:0;border:0;border-radius:99px;background:#cfd0de;cursor:pointer;transition:width .25s,background .25s}
+.carousel-dot::after{content:"";position:absolute;inset:-9px}
+.carousel-dot.active{width:26px;background:var(--accent)}
+.carousel-arrows{display:flex;gap:8px}
+.carousel-arrow{display:grid;place-items:center;width:42px;height:42px;padding:0;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--ink);cursor:pointer;transition:background .2s,border-color .2s,color .2s,opacity .2s}
+.carousel-arrow:hover:not(:disabled){background:#eeecff;border-color:#c3bdff;color:var(--accent)}
+.carousel-arrow:disabled{opacity:.4;cursor:not-allowed}
+.carousel-arrow:focus-visible,.carousel-dot:focus-visible{outline:3px solid #a8a0ff;outline-offset:3px}
+
+.site-shell[data-theme="dark"] .carousel-dot{background:#4a4b66}
+.site-shell[data-theme="dark"] .carousel-dot.active{background:#b4adff}
+.site-shell[data-theme="dark"] .carousel-arrow{background:#292a43;border-color:#3b3c54;color:#f4f4fa}
+.site-shell[data-theme="dark"] .carousel-arrow:hover:not(:disabled){background:#343550;border-color:#5b55b8;color:#b4adff}
+
+@media(prefers-reduced-motion:reduce){.carousel-dot,.carousel-arrow{transition:none}}

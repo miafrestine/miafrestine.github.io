@@ -1,6 +1,7 @@
 import ContactForm from "./ContactForm";
 import ChatAssistant from "./ChatAssistant";
 import "./ashen-hollow.css";
+import "./certificate-carousel.css";
 import React from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
@@ -10,6 +11,8 @@ import {
   ArrowUpRight,
   Award,
   CalendarDays,
+  ChevronLeft,
+  ChevronRight,
   Code2,
   Compass,
   Download,
@@ -297,6 +300,43 @@ function App() {
   const [pdfToView, setPdfToView] = useState(null);
   const closePDF = useCallback(() => setPdfToView(null), []);
 
+  const certTrackRef = useRef(null);
+  const [certIndex, setCertIndex] = useState(0);
+  const [certPages, setCertPages] = useState(certificates.length);
+  const [certEdges, setCertEdges] = useState({ start: true, end: false });
+  const certMetrics = () => {
+    const track = certTrackRef.current;
+    const card = track && track.querySelector(".certificate-card");
+    if (!track || !card) return null;
+    const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+    return { track, gap, step: card.getBoundingClientRect().width + gap };
+  };
+  const onCertScroll = () => {
+    const m = certMetrics();
+    if (!m) return;
+    const { track, gap, step } = m;
+    const visible = Math.max(1, Math.round((track.clientWidth + gap) / step));
+    const pages = Math.max(1, certificates.length - visible + 1);
+    const atEnd = track.scrollLeft >= track.scrollWidth - track.clientWidth - 2;
+    setCertPages(pages);
+    setCertIndex(atEnd ? pages - 1 : Math.min(pages - 1, Math.round(track.scrollLeft / step)));
+    setCertEdges({ start: track.scrollLeft <= 2, end: atEnd });
+  };
+  const certBehavior = () => (window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth");
+  const scrollCerts = (direction) => {
+    const m = certMetrics();
+    if (m) m.track.scrollBy({ left: direction * m.step, behavior: certBehavior() });
+  };
+  const goToCert = (index) => {
+    const m = certMetrics();
+    if (m) m.track.scrollTo({ left: index * m.step, behavior: certBehavior() });
+  };
+  useEffect(() => {
+    onCertScroll();
+    window.addEventListener("resize", onCertScroll);
+    return () => window.removeEventListener("resize", onCertScroll);
+  }, []);
+
   useEffect(() => {
     const elements = document.querySelectorAll(".reveal");
     const observer = new IntersectionObserver((entries) => {
@@ -407,7 +447,8 @@ function App() {
 
         <section className="certifications-section section-wrap section-pad" id="certificates">
           <div className="section-heading reveal"><div><div className="eyebrow"><span className="eyebrow-line"/> WHAT I'VE BEEN LEARNING</div><h2>Certificates &amp; <span className="serif-word">learning.</span></h2></div><p>A few credentials that reflect my curiosity about technology and my commitment to keep learning.</p></div>
-          <div className="certificate-grid">
+          {certPages > 1 && <div className="carousel-controls reveal"><div className="carousel-dots">{Array.from({ length: certPages }, (_, i) => <button key={i} type="button" className={i === certIndex ? "carousel-dot active" : "carousel-dot"} onClick={() => goToCert(i)} aria-label={`Show certificates, position ${i + 1} of ${certPages}`} aria-current={i === certIndex}/>)}</div><div className="carousel-arrows"><button type="button" className="carousel-arrow" onClick={() => scrollCerts(-1)} disabled={certEdges.start} aria-label="Previous certificate"><ChevronLeft size={18}/></button><button type="button" className="carousel-arrow" onClick={() => scrollCerts(1)} disabled={certEdges.end} aria-label="Next certificate"><ChevronRight size={18}/></button></div></div>}
+          <div className="certificate-grid certificate-track" ref={certTrackRef} onScroll={onCertScroll} role="region" aria-roledescription="carousel" aria-label="Certificates">
             {certificates.map((certificate, index) => (
               <article className="certificate-card reveal" key={certificate.title} style={{ transitionDelay: `${index * 90}ms` }}>
                 <button type="button" className="certificate-preview" onClick={() => setPdfToView({ title: certificate.title, pdf: certificate.pdf, showDownload: false })} aria-label={`View ${certificate.title} certificate`}>
