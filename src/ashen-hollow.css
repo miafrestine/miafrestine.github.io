@@ -1,0 +1,19 @@
+/* Ashen Hollow project card artwork */
+.ashen-window{position:relative;width:100%;max-width:440px;min-height:235px;border-radius:8px;overflow:hidden;background:linear-gradient(180deg,#14121c 0%,#2a1f2d 62%,#4a2f2f 100%);border:1px solid #3a2f44;box-shadow:0 12px 25px #1a102c33;transform:rotate(-1deg);font-family:"DM Sans",sans-serif;color:#f4ede6}
+.ashen-moon{position:absolute;top:22px;right:34px;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff4e0,#e8c9a0 60%,#c49a76);box-shadow:0 0 28px #e8c9a055}
+.ashen-ridge{position:absolute;left:0;right:0;bottom:0;height:78px;background:#0c0a12;clip-path:polygon(0 62%,8% 40%,15% 58%,24% 28%,33% 56%,42% 36%,51% 60%,61% 30%,70% 55%,79% 34%,88% 58%,95% 42%,100% 55%,100% 100%,0 100%)}
+.ashen-ridge::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34px;background:#06050a}
+.ashen-embers i{position:absolute;width:4px;height:4px;border-radius:50%;background:#ff9a5a;box-shadow:0 0 8px #ff9a5a;opacity:.85;animation:ashen-rise 5s ease-in infinite}
+.ashen-embers i:nth-child(1){left:18%;bottom:60px;animation-delay:0s}
+.ashen-embers i:nth-child(2){left:36%;bottom:48px;animation-delay:1.2s;width:3px;height:3px}
+.ashen-embers i:nth-child(3){left:57%;bottom:64px;animation-delay:2.4s}
+.ashen-embers i:nth-child(4){left:74%;bottom:52px;animation-delay:3.4s;width:3px;height:3px}
+.ashen-embers i:nth-child(5){left:88%;bottom:66px;animation-delay:.6s;width:3px;height:3px}
+.ashen-copy{position:relative;z-index:1;padding:30px 24px 0}
+.ashen-eyebrow{font-size:7px;letter-spacing:.2em;font-weight:700;color:#c9b8cf}
+.ashen-title{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:38px;line-height:.95;letter-spacing:-.03em;margin:10px 0 14px;color:#fff4e8}
+.ashen-title em{display:block;color:#ff9a5a}
+.ashen-pill{display:inline-block;font-size:8px;font-weight:700;letter-spacing:.08em;background:#ff9a5a;color:#1a1020;border-radius:99px;padding:6px 11px}
+@keyframes ashen-rise{0%{transform:translateY(0);opacity:0}15%{opacity:.9}100%{transform:translateY(-70px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.ashen-embers i{animation:none;opacity:.6}}
+.site-shell[data-theme="dark"] .ashen-window{color:#f4ede6}

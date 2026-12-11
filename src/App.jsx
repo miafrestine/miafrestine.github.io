@@ -1,5 +1,6 @@
 import ContactForm from "./ContactForm";
 import ChatAssistant from "./ChatAssistant";
+import "./ashen-hollow.css";
 import React from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
@@ -17,6 +18,7 @@ import {
   Github,
   Globe2,
   Layers3,
+  Linkedin,
   Lightbulb,
   Zap,
   Mail,
@@ -86,6 +88,18 @@ const projects = [
     label: "SCHEDPLUS / ACADEMIC SCHEDULING",
     shots: [{ label: "The old way", src: "/schedplus-old.png" }, { label: "SchedPlus", src: "/schedplus.png" }],
   },
+  {
+    number: "06",
+    title: "Ashen Hollow",
+    category: "Game development",
+    description: "A browser-based game project built with the Godot engine while I was learning game development, exported to run directly in the browser.",
+    tags: ["Godot", "Web export", "Game development"],
+    theme: "lavender",
+    kind: "ashen",
+    label: "ASHEN HOLLOW / BROWSER BUILD",
+    url: "https://ashenhollow.duckdns.org/",
+    repo: "https://github.com/mia-0p/ashen-hollow",
+  },
 ];
 
 const certificates = [
@@ -125,6 +139,14 @@ function ProjectArtwork({ kind }) {
           <div className="pos-chart"><div className="chart-lines"/>{[35,55,43,72,48,82,63,92,68,76,58,88].map((h,i)=><i key={i} style={{height:`${h}%`}}/>)}</div>
         </div>
       </div>
+    </div>
+  );
+  if (kind === "ashen") return (
+    <div className="ashen-window" role="img" aria-label="Ashen Hollow title artwork">
+      <span className="ashen-moon"/>
+      <div className="ashen-embers"><i/><i/><i/><i/><i/></div>
+      <div className="ashen-copy"><span className="ashen-eyebrow">BROWSER BUILD / GODOT</span><h3 className="ashen-title">Ashen<em>Hollow</em></h3><span className="ashen-pill">OPEN IN BROWSER</span></div>
+      <div className="ashen-ridge"/>
     </div>
   );
   if (kind === "pharmacy") return <img className="pharmacy-preview" src="/avery.png" alt="Avery's Drugmart pharmacy website homepage" />;
@@ -301,7 +323,7 @@ function App() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const filters = ["All work", "Web design", "Web application", "Graphic design"];
+  const filters = ["All work", "Web design", "Web application", "Graphic design", "Game development"];
   const filteredProjects = projects.filter((project) => {
     if (activeFilter === "All work") return true;
     if (activeFilter === "Web design") return ["Website design", "UI & web design"].includes(project.category);
@@ -407,7 +429,7 @@ function App() {
         <section className="contact-section" id="contact">
           <div className="section-wrap contact-inner">
             <div className="contact-decoration"><div className="contact-orbit orbit-a"/><div className="contact-orbit orbit-b"/><span><Code2 size={110} strokeWidth={1.1}/></span></div>
-            <div className="contact-content reveal"><div className="eyebrow"><span className="eyebrow-line"/> YOUR NEXT INTERN?</div><h2>Let's make<br/>something <span className="serif-word">meaningful.</span></h2><p>I'm excited to learn, contribute, and take on new challenges during my OJT. Have an opportunity in mind? I'd love to hear from you.</p></div><div className="contact-form-col reveal"><ContactForm /><div className="contact-icons"><a href="mailto:patiluna.mia0@gmail.com" aria-label="Email"><Mail size={20}/></a><a href="https://github.com/mia-0p" target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={20}/></a></div></div>
+            <div className="contact-content reveal"><div className="eyebrow"><span className="eyebrow-line"/> YOUR NEXT INTERN?</div><h2>Let's make<br/>something <span className="serif-word">meaningful.</span></h2><p>I'm excited to learn, contribute, and take on new challenges during my OJT. Have an opportunity in mind? I'd love to hear from you.</p></div><div className="contact-form-col reveal"><ContactForm /><div className="contact-icons"><a href="mailto:patiluna.mia0@gmail.com" aria-label="Email"><Mail size={20}/></a><a href="https://github.com/mia-0p" target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={20}/></a><a href="https://ph.linkedin.com/in/mia-patiluna-409a03455" target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={20}/></a></div></div>
             
           </div>
         </section>
