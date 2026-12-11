@@ -2,6 +2,10 @@ import ContactForm from "./ContactForm";
 import ChatAssistant from "./ChatAssistant";
 import "./ashen-hollow.css";
 import "./certificate-carousel.css";
+import "./work-grid.css";
+import "./dark-theme.css";
+import "./skills-carousel.css";
+import useCarousel from "./useCarousel";
 import React from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
@@ -60,7 +64,7 @@ const projects = [
     video: "/videos/pharmacy-walkthrough.mp4",
   },
   {
-    number: "03",
+    number: "04",
     title: "Department Infographics",
     category: "Graphic design",
     description: "Informative visual materials made for a school department, turning information into clear, engaging layouts.",
@@ -70,7 +74,7 @@ const projects = [
     label: "LEARN / CREATE / CONNECT",
   },
   {
-    number: "04",
+    number: "05",
     title: "SubSplit",
     category: "UI & web design",
     description: "A dynamic billing ledger for boarding houses. It splits shared water and electricity costs using each tenant's own move-in cycle, so mid-month moves stop causing disputes.",
@@ -81,7 +85,7 @@ const projects = [
     shots: [{ label: "Landing page", src: "/subsplit.png" }],
   },
   {
-    number: "05",
+    number: "03",
     title: "SchedPlus",
     category: "UI & web design",
     description: "A web-based academic scheduling system for Fellowship Baptist College. It replaces the registrar's spreadsheets with one conflict-checked calendar and role-based views for the registrar, teachers, and students.",
@@ -95,8 +99,8 @@ const projects = [
     number: "06",
     title: "Ashen Hollow",
     category: "Game development",
-    description: "A browser-based game project built with the Godot engine while I was learning game development, exported to run directly in the browser.",
-    tags: ["Godot", "Web export", "Game development"],
+    description: "A 2D visual novel game centered on interactive storytelling, built with Godot and GDScript and exported to run directly in the browser.",
+    tags: ["Godot", "GDScript", "Visual novel"],
     theme: "lavender",
     kind: "ashen",
     label: "ASHEN HOLLOW / BROWSER BUILD",
@@ -297,8 +301,11 @@ function App() {
   const [isDarkTheme, setIsDarkTheme] = useState(false);
   const [headerTransparent, setHeaderTransparent] = useState(false);
   const [viewer, setViewer] = useState(null);
+  const [showAllProjects, setShowAllProjects] = useState(false);
+  const toggleProjects = () => setShowAllProjects(!showAllProjects);
   const [pdfToView, setPdfToView] = useState(null);
   const closePDF = useCallback(() => setPdfToView(null), []);
+  const skillsCarousel = useCarousel(".skill-card");
 
   const certTrackRef = useRef(null);
   const [certIndex, setCertIndex] = useState(0);
@@ -349,7 +356,7 @@ function App() {
     }, { threshold: 0.12 });
     elements.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
-  }, [activeFilter]);
+  }, [activeFilter, showAllProjects]);
 
   useEffect(() => {
     let previousScrollY = window.scrollY;
@@ -364,11 +371,17 @@ function App() {
   }, []);
 
   const filters = ["All work", "Web design", "Web application", "Graphic design", "Game development"];
-  const filteredProjects = projects.filter((project) => {
+  const FEATURED_COUNT = 3;
+  const filteredProjects = [...projects].sort((a, b) => a.number.localeCompare(b.number)).filter((project) => {
     if (activeFilter === "All work") return true;
     if (activeFilter === "Web design") return ["Website design", "UI & web design"].includes(project.category);
     return project.category === activeFilter;
   });
+
+  const collapsible = activeFilter === "All work";
+  const featuredProjects = collapsible ? filteredProjects.slice(0, FEATURED_COUNT) : filteredProjects;
+  const extraProjects = collapsible ? filteredProjects.slice(FEATURED_COUNT) : [];
+  const hiddenProjectCount = extraProjects.length;
 
   const closeMenu = () => setMenuOpen(false);
 
@@ -418,31 +431,40 @@ function App() {
         <section className="work-section section-wrap section-pad" id="work">
           <div className="section-heading reveal"><div><div className="eyebrow"><span className="eyebrow-line"/> THE THINGS I'VE MADE</div><h2>Selected <span className="serif-word">work.</span></h2></div><p>A collection of school projects and creative explorations where I practiced turning ideas into useful, user-friendly experiences.</p></div>
           <div className="filter-row reveal">{filters.map((filter) => <button key={filter} onClick={() => setActiveFilter(filter)} className={activeFilter === filter ? "filter-chip active" : "filter-chip"}>{filter}{activeFilter === filter && <span>↗</span>}</button>)}</div>
-          <div className="project-grid">
-            {filteredProjects.map((project, index) => <article className={`project-card reveal ${project.theme}`} key={project.number} style={{transitionDelay:`${index * 90}ms`}}>
+          {[{ key: "featured", list: featuredProjects }, { key: "extra", list: extraProjects }].map((group) => group.list.length > 0 && (
+            <div key={group.key} className={group.key === "extra" ? (showAllProjects ? "work-extra is-open" : "work-extra") : undefined} aria-hidden={group.key === "extra" && !showAllProjects ? "true" : undefined}>
+              <div className={group.key === "extra" ? "work-extra-clip" : undefined}>
+                <div className={group.key === "extra" ? "project-grid work-extra-grid" : "project-grid"}>
+            {group.list.map((project, index) => <article className={`project-card reveal ${project.theme}`} key={project.number} style={{transitionDelay:`${index * 90}ms`}}>
               <a href={project.url ?? project.video ?? "#contact"} {...((project.url || project.video) ? { target: "_blank", rel: "noreferrer" } : {})} className="project-art" onClick={project.shots ? (e) => { e.preventDefault(); setViewer(project); } : undefined} aria-label={project.shots ? `View ${project.title} landing page` : project.url ? `Open ${project.title}` : project.video ? `Watch ${project.title} walkthrough` : `Ask about ${project.title}`}><ProjectArtwork kind={project.kind}/><span className="project-open"><ArrowUpRight size={18}/></span></a>
               <div className="project-details"><div className="project-topline"><span>{project.category}</span><span>{project.number}</span></div><h3>{project.title}</h3><p>{project.description}</p><div className="tag-row">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div>{project.shots && <div className="project-links"><button type="button" className="inline-link view-link" onClick={() => setViewer(project)}>View landing page <ArrowUpRight size={14}/></button></div>}{project.video && <div className="project-links"><a className="inline-link" href={project.video} target="_blank" rel="noreferrer">Watch walkthrough <ArrowUpRight size={14}/></a></div>}{project.url && <div className="project-links"><a className="inline-link" href={project.url} target="_blank" rel="noreferrer">Live demo <ArrowUpRight size={14}/></a>{project.repo && <a className="inline-link" href={project.repo} target="_blank" rel="noreferrer"><Github size={14}/> Source code</a>}</div>}</div>
             </article>)}
-          </div>
+                </div>
+              </div>
+            </div>
+          ))}
+          {hiddenProjectCount > 0 && <div className="reveal" style={{ display: "flex", justifyContent: "center", marginTop: 34 }}><button type="button" className="inline-link view-link" onClick={toggleProjects} aria-expanded={showAllProjects}>{showAllProjects ? "Show fewer projects" : "Show more projects"} <ArrowDown size={14} aria-hidden="true" style={{ transform: showAllProjects ? "rotate(180deg)" : "none", transition: "transform .25s" }}/></button></div>}
           <div className="work-footnote reveal"><span className="footnote-icon"><Layers3 size={16}/></span> These projects were created as academic and group requirements. More case studies coming soon. <span className="footnote-star"><Rocket size={18}/></span></div>
         </section>
 
         <section className="about-section" id="about">
           <div className="section-wrap about-layout section-pad">
             <div className="about-left reveal"><div className="eyebrow"><span className="eyebrow-line"/> A LITTLE ABOUT ME</div><h2>Curious by nature.<br/><span className="serif-word">Creative</span> by choice.</h2><div className="about-stamp"><span>STUDENT</span><span>DESIGNER</span><span>BUILDER</span><Compass size={19}/></div></div>
-            <div className="about-right reveal"><p className="about-lead">I enjoy the space where design meets technology.</p><p>As a fourth-year Bachelor of Science in Information Technology student, I'm building my skills in designing and developing websites that balance visual clarity with practical function.</p><p>From a point-of-sale system, a utility billing platform, and a scheduling system to pharmacy website concepts, landing pages, and infographics, every project has helped me learn how to communicate ideas, solve problems, and collaborate with others.</p><p>I'm now looking for an OJT opportunity where I can contribute, learn from experienced people, and keep growing as a designer and developer.</p><a className="inline-link" href="#contact">A little more about what I can do <ArrowRight size={16}/></a></div>
+            <div className="about-right reveal"><p className="about-lead">I enjoy the space where design meets technology.</p><p>As a fourth-year Bachelor of Science in Information Technology student, I'm building my skills in designing and developing websites that balance visual clarity with practical function.</p><p>From a café POS to a scheduling system and a pharmacy website, every project has taught me to communicate ideas, solve problems, and collaborate.</p><p>I'm now looking for an OJT opportunity where I can contribute, learn from experienced people, and keep growing as a designer and developer.</p><a className="inline-link" href="#contact">A little more about what I can do <ArrowRight size={16}/></a></div>
           </div>
         </section>
 
         <section className="skills-section section-wrap section-pad" id="skills">
           <div className="section-heading reveal"><div><div className="eyebrow"><span className="eyebrow-line"/> MY TOOLKIT</div><h2>Skills in <span className="serif-word">progress.</span></h2></div><p>I'm always learning and refining my process. Here's where I'm focusing my energy.</p></div>
-          <div className="skills-grid">
+          {skillsCarousel.pages > 1 && <div className="carousel-controls carousel-controls-end"><div className="carousel-arrows"><button type="button" className="carousel-arrow" onClick={() => skillsCarousel.scrollByCard(-1)} disabled={skillsCarousel.edges.start} aria-label="Previous skill"><ChevronLeft size={18}/></button><button type="button" className="carousel-arrow" onClick={() => skillsCarousel.scrollByCard(1)} disabled={skillsCarousel.edges.end} aria-label="Next skill"><ChevronRight size={18}/></button></div></div>}
+          <div className="skills-grid skills-track" ref={skillsCarousel.trackRef} onScroll={skillsCarousel.onScroll} role="region" aria-roledescription="carousel" aria-label="Skills">
             <div className="skill-card reveal"><div className="skill-icon purple"><Figma size={21}/></div><span className="skill-number">01</span><h3>Visual design</h3><p>Planning clear layouts, organizing content, and thinking through how people will use a page.</p><div className="skill-tags"><span>Wireframing</span><span>Layout</span><span>Typography</span></div></div>
             <div className="skill-card reveal"><div className="skill-icon peach"><Globe2 size={21}/></div><span className="skill-number">02</span><h3>Web design</h3><p>Building responsive page layouts with attention to hierarchy, consistency, and detail.</p><div className="skill-tags"><span>Responsive UI</span><span>Landing pages</span></div></div>
             <div className="skill-card reveal"><div className="skill-icon mint"><Code2 size={21}/></div><span className="skill-number">03</span><h3>Front-end development</h3><p>Bringing designs to life and learning through hands-on academic projects.</p><div className="skill-tags"><span>HTML / CSS</span><span>JavaScript</span><span>React</span></div></div>
             <div className="skill-card reveal"><div className="skill-icon peach"><Globe2 size={21}/></div><span className="skill-number">04</span><h3>Networking fundamentals</h3><p>I have basic knowledge of computer networking concepts.</p><div className="skill-tags"><span>Basic knowledge</span></div></div>
             <div className="skill-card reveal"><div className="skill-icon purple"><Code2 size={21}/></div><span className="skill-number">05</span><h3>Learning Godot</h3><p>Currently exploring the Godot game engine and building my skills.</p><div className="skill-tags"><span>Currently learning</span></div></div>
           </div>
+          {skillsCarousel.pages > 1 && <div className="carousel-dots carousel-dots-center" role="group" aria-label="Skills carousel position">{Array.from({ length: skillsCarousel.pages }, (_, i) => <button key={i} type="button" className={i === skillsCarousel.index ? "carousel-dot active" : "carousel-dot"} onClick={() => skillsCarousel.goTo(i)} aria-label={`Show skills, position ${i + 1} of ${skillsCarousel.pages}`} aria-current={i === skillsCarousel.index}/>)}</div>}
         </section>
 
         <section className="certifications-section section-wrap section-pad" id="certificates">

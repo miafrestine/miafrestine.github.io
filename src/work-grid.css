@@ -1,0 +1,23 @@
+/* Selected work: three cards per row on desktop, two on tablets, one on phones */
+.work-section .project-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 24px}
+.work-section .project-art{height:240px;padding:16px}
+.work-section .project-details p{font-size:14px;line-height:1.7}
+.work-section .project-details h3{font-size:20px}
+
+/* Extra projects: smooth expand / collapse */
+.work-extra{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .55s cubic-bezier(.2,.7,.2,1),visibility 0s linear .55s}
+.work-extra.is-open{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .55s cubic-bezier(.2,.7,.2,1),visibility 0s}
+.work-extra-clip{min-height:0;overflow:hidden;margin-inline:-12px;padding-inline:12px}
+.work-section .project-grid.work-extra-grid{padding-top:36px;padding-bottom:14px}
+
+@media(max-width:1100px){
+  .work-section .project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .work-section .project-art{height:260px;padding:20px}
+  .work-section .project-details p{font-size:15px}
+}
+@media(max-width:680px){
+  .work-section .project-grid{grid-template-columns:1fr;gap:29px}
+  .work-section .project-art{height:clamp(225px,62vw,300px);padding:17px}
+  .work-section .project-grid.work-extra-grid{padding-top:29px}
+}
+@media(prefers-reduced-motion:reduce){.work-extra,.work-extra.is-open{transition:none}}

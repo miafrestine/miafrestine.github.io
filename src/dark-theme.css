@@ -1,0 +1,98 @@
+/*
+  Dark theme: the inverse of the light palette.
+  Light mode: near-white page, soft lavender bands, white cards, pastel project tiles, ONE dark contact section.
+  Dark mode:  near-black page, deep indigo bands, dark cards, deep-tone project tiles, ONE light contact section.
+  Selectors start with "body" so they win over the older dark rules in index.css.
+*/
+
+/* ---- Palette ---- */
+body .site-shell[data-theme="dark"]{
+  --paper:#12131f;          /* page            (light: #f7f8fc) */
+  --ink:#f4f5fb;            /* text            (light: #191b2b) */
+  --muted:#a3a6bb;          /* secondary text  (light: #74778a) */
+  --line:#2c2e45;           /* borders         (light: #e6e7ef) */
+  --d-band:#1a1b2e;         /* alternate bands (light: #efeff9) */
+  --d-surface:#1c1d33;      /* cards           (light: #ffffff) */
+  --d-surface-2:#25263f;    /* chips / hover   */
+  --d-edge:#363853;         /* stronger border */
+  color:var(--ink);
+  background:var(--paper);
+}
+:root:has(body .site-shell[data-theme="dark"]){background:#12131f}
+
+/* ---- Header ---- */
+body .site-shell[data-theme="dark"] .site-header{background:var(--paper);border-bottom-color:var(--line)}
+body .site-shell[data-theme="dark"] .site-header.is-transparent{background:rgba(18,19,31,.78);border-bottom-color:rgba(44,46,69,.55)}
+body .site-shell[data-theme="dark"] .nav-links .nav-contact,
+body .site-shell[data-theme="dark"] .header-connect{background:var(--d-surface);color:var(--ink);border-color:var(--line)}
+body .site-shell[data-theme="dark"] .nav-links .nav-contact:hover,
+body .site-shell[data-theme="dark"] .header-connect:hover,
+body .site-shell[data-theme="dark"] .theme-toggle:hover{background:var(--d-surface-2)}
+body .site-shell[data-theme="dark"] .nav-links.nav-open{background:var(--d-surface);border-color:var(--line)}
+
+/* ---- Bands, cards, chips ---- */
+body .site-shell[data-theme="dark"] .intro-strip,
+body .site-shell[data-theme="dark"] .about-section{background:var(--d-band);border-color:var(--line)}
+body .site-shell[data-theme="dark"] .skill-card,
+body .site-shell[data-theme="dark"] .certificate-card{background:var(--d-surface);border-color:var(--line)}
+body .site-shell[data-theme="dark"] .filter-chip{border-color:var(--d-edge)}
+body .site-shell[data-theme="dark"] .tag-row span,
+body .site-shell[data-theme="dark"] .skill-tags span{background:var(--d-surface-2);border-color:var(--d-edge)}
+body .site-shell[data-theme="dark"] .work-footnote{border-color:var(--line)}
+body .site-shell[data-theme="dark"] .about-stamp{border-color:var(--d-edge)}
+body .site-shell[data-theme="dark"] .about-stamp svg{background:var(--d-band)}
+body .site-shell[data-theme="dark"] .button-secondary{background:var(--d-surface);border-color:var(--line);color:var(--ink)}
+body .site-shell[data-theme="dark"] .button-secondary:hover{background:var(--d-surface-2);border-color:#5b55b8}
+
+/* ---- Project tiles: pastel -> deep tones ---- */
+body .site-shell[data-theme="dark"] .lavender .project-art{background:#2a2650}
+body .site-shell[data-theme="dark"] .mint .project-art{background:#1d3329}
+body .site-shell[data-theme="dark"] .peach .project-art{background:#3a2723}
+body .site-shell[data-theme="dark"] .blue .project-art{background:#1d3048}
+
+/* ---- Skill icon tiles ---- */
+body .site-shell[data-theme="dark"] .skill-icon.purple{background:#2a2650;color:#b4adff}
+body .site-shell[data-theme="dark"] .skill-icon.peach{background:#3a2723;color:#ffb39a}
+body .site-shell[data-theme="dark"] .skill-icon.mint{background:#1d3329;color:#7fd6a6}
+
+/* ---- Hero ---- */
+body .site-shell[data-theme="dark"] .portrait-card{background:var(--d-surface);border-color:var(--line)}
+body .site-shell[data-theme="dark"] .floating-label,
+body .site-shell[data-theme="dark"] .floating-note{background:var(--d-surface);border-color:var(--line);box-shadow:0 12px 30px #00000066,inset 0 0 0 1px var(--line)}
+body .site-shell[data-theme="dark"] .meta-icon{background:var(--d-surface-2)}
+body .site-shell[data-theme="dark"] .visual-grid{background-image:radial-gradient(#2c2e45 1px,transparent 1px)}
+
+/* ---- Certificates + carousel controls ---- */
+body .site-shell[data-theme="dark"] .certificate-preview{background:#151728}
+body .site-shell[data-theme="dark"] .certificate-preview-label{background:var(--d-surface-2);color:var(--ink)}
+body .site-shell[data-theme="dark"] .carousel-arrow{background:var(--d-surface);border-color:var(--line);color:var(--ink)}
+body .site-shell[data-theme="dark"] .carousel-arrow:hover:not(:disabled){background:var(--d-surface-2);border-color:#5b55b8;color:#b4adff}
+body .site-shell[data-theme="dark"] .carousel-dot{background:var(--d-edge)}
+
+/* ---- Chat assistant (follows the variables; only the accent hover needs lifting) ---- */
+body .site-shell[data-theme="dark"] .portfolio-chat-actions a:hover,
+body .site-shell[data-theme="dark"] .portfolio-chat-suggestions button:hover:not(:disabled){color:#b4adff}
+
+/* ---- Contact section: dark in light mode, so LIGHT in dark mode ---- */
+body .site-shell[data-theme="dark"] .contact-section{background:#eceefa;color:#191b2b}
+body .site-shell[data-theme="dark"] .contact-section .eyebrow{color:#5b5e76}
+body .site-shell[data-theme="dark"] .contact-section .eyebrow-line{background:#6558f5}
+body .site-shell[data-theme="dark"] .contact-content h2{color:#191b2b}
+body .site-shell[data-theme="dark"] .contact-content h2 .serif-word{color:#6558f5}
+body .site-shell[data-theme="dark"] .contact-content>p{color:#565971}
+body .site-shell[data-theme="dark"] .contact-decoration{opacity:.12}
+body .site-shell[data-theme="dark"] .contact-orbit{border-color:#6558f5}
+body .site-shell[data-theme="dark"] .contact-decoration>span{color:#6558f5}
+
+body .site-shell[data-theme="dark"] #contact input:not([type="checkbox"]),
+body .site-shell[data-theme="dark"] #contact textarea{background:#fff;color:#191b2b;border:1px solid #d3d6ea}
+body .site-shell[data-theme="dark"] #contact input:not([type="checkbox"])::placeholder,
+body .site-shell[data-theme="dark"] #contact textarea::placeholder{color:#8a8da3;opacity:1}
+body .site-shell[data-theme="dark"] #contact input:not([type="checkbox"]):focus,
+body .site-shell[data-theme="dark"] #contact textarea:focus{outline-color:#6558f5}
+body .site-shell[data-theme="dark"] #contact .button-light{background:#22233e;color:#fff}
+body .site-shell[data-theme="dark"] #contact .button-light:hover{background:#31335a}
+body .site-shell[data-theme="dark"] #contact .text-green-400{color:#15803d}
+body .site-shell[data-theme="dark"] #contact .text-red-400{color:#b91c1c}
+body .site-shell[data-theme="dark"] .contact-icons a{border-color:#c4c7de;color:#35375a}
+body .site-shell[data-theme="dark"] .contact-icons a:hover{color:#6558f5;border-color:#6558f5;background:#fff}
