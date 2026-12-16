@@ -88,7 +88,7 @@ const projects = [
     number: "03",
     title: "SchedPlus",
     category: "UI & web design",
-    description: "A web-based scheduling system for Fellowship Baptist College that replaces spreadsheets with one conflict-checked calendar and role-based views.",
+    description: "A web-based scheduling system for Fellowship Baptist College that replaces spreadsheets with one conflict-checked calendar and role-based views, for which I designed the landing page.",
     tags: ["Capstone", "Conflict detection", "Role-based views"],
     theme: "peach",
     kind: "schedplus",
